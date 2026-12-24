@@ -429,6 +429,19 @@ FeaturePolicy dhcpclient[] = {
     },
 };
 
+FeaturePolicy sysEventServiceFeature[] = {
+    {
+        NULL,
+        {
+            {
+                .type = RANGE,
+                .uidMin = 0,
+                .uidMax = 9999,
+            },
+        },
+    },
+};
+
 static PolicySetting g_presetPolicies[] = {
     {"permissionms", pmsFeature, 2},
     {"abilityms", amsFeature, 2},
@@ -455,7 +468,8 @@ static PolicySetting g_presetPolicies[] = {
     {"attest_service", devAttestFeature, 1},
     {"dslm_service", dslmFeature, 1},
     {"huks_service", huksFeature, 1},
-    {"dhcpclientlite", dhcpclient, 1}
+    {"dhcpclientlite", dhcpclient, 1},
+    {"SysEventService", sysEventServiceFeature, 1}
 };
 
 static int g_presetPolicySize = sizeof(g_presetPolicies) / sizeof(PolicySetting);
